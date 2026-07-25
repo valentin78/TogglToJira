@@ -1,0 +1,85 @@
+<Window x:Class="TogglToJira.UI.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:local="clr-namespace:TogglToJira.UI"
+        mc:Ignorable="d"
+        Title="Settings" Width="600" SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Icon="pack://application:,,,/Assets/settings.ico">
+
+<StackPanel Margin="10" Orientation="Vertical" VerticalAlignment="Top">
+
+        <!-- Section 1: Toggl Settings -->
+        <GroupBox Header="Toggl Settings" Margin="0,0,0,10">
+            <Grid Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock VerticalAlignment="Center">Toggl Api Token </TextBlock>
+                <TextBox Grid.Column="1" Grid.Row="0" Margin="5,5,0,5" 
+                         Text="{Binding TogglApiToken, Mode=TwoWay}"/>
+                <TextBlock Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="2" TextAlignment="Center">
+                    <Hyperlink
+                        NavigateUri="https://toggl.com/app/profile"
+                        RequestNavigate="HyperLink_RequestNavigate">
+                        <TextBlock Text="find yours here: https://toggl.com/app/profile" />
+                    </Hyperlink>
+                </TextBlock>
+            </Grid>
+        </GroupBox>
+
+        <!-- Section 2: Jira -->
+        <GroupBox Header="Jira Settings">
+            <Grid Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel VerticalAlignment="Center" Orientation="Vertical" >
+                    <TextBlock Text="Jira Server Url" Margin="0"  />
+                    <TextBlock Text="e.g.: https://compy.atlassian.net" VerticalAlignment="Center" FontSize="10" />
+                </StackPanel>
+                <TextBox Grid.Column="1" Grid.Row="0" Margin="5,5,0,5" VerticalAlignment="Top" 
+                         Text="{Binding JiraBaseUrl, Mode=TwoWay}"/>
+
+                <TextBlock Grid.Column="0" Grid.Row="1" Text="Profile Email:" VerticalAlignment="Center" />
+                <TextBox Grid.Column="1" Grid.Row="1" Margin="5,5,0,5" 
+                         Text="{Binding JiraEmail, Mode=TwoWay}"/>
+
+                <TextBlock Grid.Column="0" Grid.Row="2" VerticalAlignment="Center">Jira Api Token</TextBlock>
+                <TextBox Grid.Column="1" Grid.Row="2" Margin="5,5,0,5" 
+                         Text="{Binding JiraApiToken, Mode=TwoWay}"/>
+                <TextBlock Grid.Column="0" Grid.Row="3" Grid.ColumnSpan="2" VerticalAlignment="Center" TextAlignment="Center">
+                    <Hyperlink
+                        NavigateUri="https://id.atlassian.com/manage-profile/security"
+                        RequestNavigate="HyperLink_RequestNavigate">
+                        <TextBlock Text="create API token: https://id.atlassian.com/manage-profile/security" />
+                    </Hyperlink>
+                </TextBlock>
+            </Grid>
+        </GroupBox>
+        
+        <DockPanel Margin="0 10 0 0">
+            <Button Click="TestSettings_OnClick">Test Settings</Button>
+            <Button Click="SaveSettings_OnClick" DockPanel.Dock="Right">Save Settings</Button>
+            <TextBlock></TextBlock>
+        </DockPanel>
+
+    </StackPanel>
+</Window>
