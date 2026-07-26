@@ -36,3 +36,12 @@ jobs:
         with:
           name: Toggl2Jira
           path: out
+          
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: out/**
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+
