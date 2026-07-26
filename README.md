@@ -1,6 +1,7 @@
 # TogglToJira
 
 A Windows desktop application with a graphical UI to **sync Toggl workloads to Jira**.  
+Based on https://github.com/fyyyyy/Toggl-to-Jira-Chrome-Extension
 
 ![Main Window](Assets/main_win.png)
 
