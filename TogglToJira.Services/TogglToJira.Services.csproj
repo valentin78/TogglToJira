@@ -8,6 +8,10 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <Reference Include="PresentationFramework" />
+    </ItemGroup>
+
+    <ItemGroup>
       <PackageReference Include="Refit" Version="14.0.0" />
     </ItemGroup>
 
