@@ -2,6 +2,10 @@
 
 A Windows desktop application with a graphical UI to **sync Toggl workloads to Jira**.  
 
+![Main Window](Assets/main_win.png)
+
+![Settings Window](Assets/settings.png)
+
 ---
 
 ## 🚀 Features
