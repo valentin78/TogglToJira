@@ -36,10 +36,16 @@ jobs:
         with:
           name: Toggl2Jira
           path: out
-          
+      
+      - name: Create tag
+        run: |
+          git tag v1.0.${{ github.run_number }}
+          git push origin v1.0.${{ github.run_number }}
+      
       - name: Create Release
         uses: softprops/action-gh-release@v1
         with:
+          tag_name: v1.0.${{ github.run_number }}
           files: out/**
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
