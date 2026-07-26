@@ -7,6 +7,9 @@ on:
     branches: [ "main" ]
   workflow_dispatch:   # allows manual trigger from Actions tab
 
+permissions:
+  contents: write
+  
 jobs:
   build:
     runs-on: windows-latest
