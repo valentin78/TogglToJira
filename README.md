@@ -18,7 +18,7 @@ A Windows desktop application with a graphical UI to **sync Toggl workloads to J
 
 ## 🛠 Requirements
 - Windows 10 or Windows 11
-- .NET 10 SDK
+- .NET 10
 - Jira account with API access
 - Toggl account with API token
 
