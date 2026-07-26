@@ -39,17 +39,20 @@ jobs:
         with:
           name: Toggl2Jira
           path: out
-      
+          
       - name: Create tag
         run: |
           git tag v1.0.${{ github.run_number }}
           git push origin v1.0.${{ github.run_number }}
-      
-      - name: Create Release
+
+      - name: Create zip package
+        run: |
+          powershell Compress-Archive -Path out\* -DestinationPath Toggl2Jira-app.zip
+
+      - name: Create GitHub Release
         uses: softprops/action-gh-release@v1
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          files: out/**
+          files: Toggl2Jira-app.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
