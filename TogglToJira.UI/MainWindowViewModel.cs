@@ -147,13 +147,32 @@ public sealed class MainWindowViewModel(
 
         EntriesList = entries;
 
-        await jiraService.MatchToggleWithJiraAsync(entries, JiraProfile);
-        
-        IsLoading = false;
+        try
+        {
+            await jiraService.MatchToggleWithJiraAsync(entries, JiraProfile);
+        }
+        finally
+        {
+            IsLoading = false;
+        }
     }
 
     public async Task PostWorklogsAsync()
     {
-        await jiraService.PostWorklogAsync(EntriesList);
+        var list = EntriesList
+            .Where(e => e.IsReady)
+            .Where(e => e.EnableSubmit)
+            .Where(e => e.Checked)
+            .ToArray();
+
+        if (list.Length == 0)
+            MessageBox.Show(
+                "No worklog entries were detected for push. Review and select worklogs to synchronize.",
+                "Warning",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning
+            );
+
+        await jiraService.PostWorklogAsync(list);
     }
 }

@@ -1,5 +1,4 @@
 ﻿using System.Text;
-using System.Windows;
 using Refit;
 using TogglToJira.Services.Api;
 using TogglToJira.Services.Models;
@@ -24,21 +23,7 @@ public class JiraService(IJiraApi api, AppSettings settings)
 
     public async Task PostWorklogAsync(EntryViewModel[] entriesList)
     {
-        var list = entriesList
-            .Where(e => e.IsReady)
-            .Where(e => e.EnableSubmit)
-            .Where(e => e.Checked)
-            .ToArray();
-
-        if (list.Length == 0)
-            MessageBox.Show(
-                "No worklog entries were detected for push. Review and select worklogs to synchronize.",
-                "Warning",
-                MessageBoxButton.OK,
-                MessageBoxImage.Warning
-            );
-
-        foreach (var entry in list)
+        foreach (var entry in entriesList)
         {
             if (entry.WorkLogFaulted)
             {
@@ -49,7 +34,7 @@ public class JiraService(IJiraApi api, AppSettings settings)
             entry.IsReady = false;
         }
 
-        await Parallel.ForEachAsync(list, async (entry, cancellationToken) =>
+        await Parallel.ForEachAsync(entriesList, async (entry, cancellationToken) =>
         {
             entry.Comment = string.IsNullOrWhiteSpace(entry.Comment) ? entry.TogglDescription : entry.Comment ?? "";
             var workLogBody = new PostWorkLogBody
@@ -87,11 +72,7 @@ public class JiraService(IJiraApi api, AppSettings settings)
         var worklogsResult = await api.GetIssueWorkLogsAsync(issue, $"Basic {AuthorizeHeader}");
 
         if (!worklogsResult.IsSuccessful)
-        {
-            MessageBox.Show($"Error getting worklogs for issue: '{issue}': {worklogsResult.Error}", "API issue",
-                MessageBoxButton.OK, MessageBoxImage.Error);
-            return;
-        }
+            throw new Exception($"Error getting worklogs for issue: '{issue}': {worklogsResult.Error}");
 
         var worklogs = worklogsResult.Content;
         foreach (var entry in entriesList.Where(e => e.Issue == issue))
