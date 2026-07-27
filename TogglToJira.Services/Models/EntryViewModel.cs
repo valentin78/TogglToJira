@@ -39,7 +39,7 @@ public class EntryViewModel: ViewModelBase
         set => SetField(ref field, value, dependencies: [nameof(StartedDisplay)]);
     }
     
-    public string StartedDisplay => Started.ToLocalTime().ToString("MMM dd");
+    public string StartedDisplay => Started.ToLocalTime().ToString("MMM dd hh.mm");
     
     public bool IsLogged
     {

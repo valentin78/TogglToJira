@@ -14,6 +14,8 @@
         <Company>Valentin Gushan</Company>
         <Product>TogglToJira</Product>
         <AssemblyVersion>1.0</AssemblyVersion>
+        <SignAssembly>true</SignAssembly>
+        <AssemblyOriginatorKeyFile>app.snk</AssemblyOriginatorKeyFile>
     </PropertyGroup>
 
     <ItemGroup>
